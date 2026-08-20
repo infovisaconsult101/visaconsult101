@@ -1,0 +1,1558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Visa 101 — Your Trusted Visa Consultancy</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --green: #1a1a1a;
+  --green2: #0d0d0d;
+  --green-light: #f5f0e8;
+  --gold: #C9A84C;
+  --gold-dark: #a07830;
+  --red: #CE1126;
+  --black: #0a0e0c;
+  --white: #ffffff;
+  --cream: #f7f4ef;
+  --text: #1a1a1a;
+  --muted: #6b6b6b;
+  --border: #e0d9ce;
+  --input-bg: #faf8f4;
+  --radius: 10px;
+  --shadow: 0 4px 28px rgba(0,0,0,0.12);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.18);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Outfit', sans-serif;
+  background: #f7f4ef;
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--green2);
+  position: sticky; top: 0; z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.22);
+}
+.header-top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 28px; height: 62px;
+}
+.logo { display: flex; align-items: center; gap: 12px; }
+.logo-crest {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 700; color: var(--green2);
+  box-shadow: 0 0 0 3px rgba(255,255,255,0.15);
+  flex-shrink: 0;
+}
+.logo-text h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem; font-weight: 700; color: var(--white);
+  letter-spacing: 0.01em; line-height: 1.1;
+}
+.logo-text span {
+  font-size: 0.66rem; color: var(--gold); font-weight: 400;
+  letter-spacing: 0.12em; text-transform: uppercase;
+}
+.header-badges {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 0.75rem; color: rgba(255,255,255,0.6);
+}
+.badge-secure {
+  display: flex; align-items: center; gap: 5px;
+  background: rgba(255,255,255,0.08);
+  padding: 5px 10px; border-radius: 20px;
+  color: rgba(255,255,255,0.75); font-weight: 500;
+}
+
+/* ── KENTE STRIPE ── */
+.kente-stripe {
+  height: 6px;
+  background: linear-gradient(90deg,
+    var(--red) 0%, var(--red) 14.28%,
+    var(--gold) 14.28%, var(--gold) 28.56%,
+    var(--green) 28.56%, var(--green) 42.84%,
+    #1a1a1a 42.84%, #1a1a1a 57.12%,
+    var(--green) 57.12%, var(--green) 71.4%,
+    var(--gold) 71.4%, var(--gold) 85.68%,
+    var(--red) 85.68%, var(--red) 100%
+  );
+}
+
+/* ── STEP NAV ── */
+.step-nav-wrap {
+  background: var(--green);
+  overflow-x: auto;
+}
+.steps-nav {
+  display: flex; max-width: 960px; margin: 0 auto;
+  padding: 0 16px;
+}
+.step-tab {
+  flex: 1; min-width: 80px;
+  padding: 13px 8px 11px;
+  text-align: center;
+  font-size: 0.65rem; font-weight: 600;
+  color: rgba(255,255,255,0.45);
+  border-bottom: 3px solid transparent;
+  cursor: default;
+  transition: all 0.22s;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.step-tab.active { color: var(--gold); border-bottom-color: var(--gold); }
+.step-tab.done { color: #c9a84c; border-bottom-color: #b8962e; }
+.step-tab .snum {
+  display: block; width: 22px; height: 22px;
+  line-height: 22px; border-radius: 50%;
+  background: rgba(255,255,255,0.12);
+  font-size: 0.7rem; font-weight: 700;
+  margin: 0 auto 4px;
+}
+.step-tab.active .snum { background: var(--gold); color: var(--green2); }
+.step-tab.done .snum { background: #8a6820; color: #fff; }
+
+/* ── MAIN LAYOUT ── */
+main { max-width: 900px; margin: 32px auto 72px; padding: 0 18px; }
+
+/* ── SECTION HEADER ── */
+.sec-head { margin-bottom: 26px; }
+.sec-head h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem; font-weight: 700; color: var(--green2);
+  margin-bottom: 5px;
+}
+.sec-head p { color: var(--muted); font-size: 0.88rem; font-weight: 300; }
+
+/* ── CARD ── */
+.card {
+  background: var(--white);
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  padding: 28px 32px;
+  margin-bottom: 22px;
+  border: 1px solid rgba(212,221,208,0.6);
+  animation: rise 0.3s ease both;
+}
+@keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.08rem; font-weight: 600; color: var(--green2);
+  margin-bottom: 20px; padding-bottom: 12px;
+  border-bottom: 1.5px solid var(--border);
+  display: flex; align-items: center; gap: 10px;
+}
+.ctag {
+  width: 28px; height: 28px; border-radius: 7px;
+  background: linear-gradient(135deg, var(--green) 50%, var(--gold));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+}
+
+/* ── FORM ELEMENTS ── */
+.fgrid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+.fgrid .full { grid-column: 1 / -1; }
+.fg { display: flex; flex-direction: column; gap: 5px; }
+.fg label {
+  font-size: 0.73rem; font-weight: 700; color: var(--text);
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.fg label .req { color: var(--red); margin-left: 2px; }
+.fg input, .fg select, .fg textarea {
+  padding: 10px 13px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  font-family: 'Outfit', sans-serif; font-size: 0.9rem;
+  color: var(--text); background: var(--input-bg);
+  transition: border-color 0.17s, box-shadow 0.17s;
+  outline: none; -webkit-appearance: none; appearance: none;
+}
+.fg input:focus, .fg select:focus, .fg textarea:focus {
+  border-color: var(--green); box-shadow: 0 0 0 3px rgba(0,0,0,0.09);
+}
+.fg .hint { font-size: 0.73rem; color: var(--muted); }
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%23637060' stroke-width='1.7' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center; padding-right: 36px;
+}
+
+/* ── RADIO PILLS ── */
+.rpills { display: flex; gap: 10px; flex-wrap: wrap; }
+.rpills label {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.86rem; font-weight: 400;
+  text-transform: none; letter-spacing: 0; cursor: pointer;
+  background: var(--input-bg); border: 1.5px solid var(--border);
+  padding: 8px 15px; border-radius: 8px; transition: all 0.14s;
+}
+.rpills label:has(input:checked) {
+  border-color: var(--green); background: var(--green-light); font-weight: 600; color: var(--green2);
+}
+.rpills input[type="radio"] { accent-color: var(--green); width: 14px; height: 14px; }
+
+/* ── INFO BOX ── */
+.infobox {
+  background: #f5f0e8; border: 1px solid #d4c49a;
+  border-left: 4px solid var(--green);
+  border-radius: 8px; padding: 12px 15px;
+  font-size: 0.82rem; color: #3a2e00;
+  margin-bottom: 18px; display: flex; gap: 9px; align-items: flex-start;
+}
+.infobox.warn {
+  background: #fff8e1; border-color: #ffe082; border-left-color: var(--gold-dark); color: #5a3e00;
+}
+
+/* ── UPLOAD ZONE ── */
+.upzone {
+  border: 2px dashed var(--border); border-radius: var(--radius);
+  padding: 24px 18px; text-align: center; cursor: pointer;
+  transition: all 0.18s; background: var(--input-bg); position: relative;
+}
+.upzone:hover { border-color: var(--green); background: #f5f0e0; }
+.upzone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+.upzone .upi { font-size: 28px; margin-bottom: 6px; }
+.upzone p { font-size: 0.83rem; color: var(--muted); }
+.upzone strong { color: var(--green); }
+.ufiles { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 7px; }
+.ftag {
+  display: flex; align-items: center; gap: 5px;
+  background: var(--green-light); border: 1px solid #d4c49a;
+  padding: 4px 9px; border-radius: 6px; font-size: 0.76rem; color: var(--green2);
+}
+.ftag button { background: none; border: none; cursor: pointer; color: var(--red); font-size: 13px; line-height:1; padding: 0; }
+
+/* ── DIVIDER ── */
+hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px; }
+
+/* ── GHANA REGIONS ── */
+/* used in select */
+
+/* ── BACKGROUND Q ── */
+.bgq { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.bgq:last-child { border-bottom: none; padding-bottom: 0; }
+.bgq-text { font-size: 0.87rem; font-weight: 500; color: var(--text); margin-bottom: 9px; }
+.bgq-detail { display: none; margin-top: 10px; }
+.bgq-detail.show { display: block; }
+
+/* ── FEE SECTION ── */
+.visa-options { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 22px; }
+.vcard {
+  border: 2px solid var(--border); border-radius: 12px;
+  padding: 18px 16px; cursor: pointer; transition: all 0.18s;
+  background: var(--white); position: relative; text-align: center;
+}
+.vcard:hover { border-color: var(--green); box-shadow: 0 4px 14px rgba(201,168,76,0.15); }
+.vcard.selected { border-color: var(--green); background: var(--green-light); box-shadow: 0 4px 14px rgba(201,168,76,0.2); }
+.vcard input { position: absolute; opacity: 0; width: 0; height: 0; }
+.vcard-type { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-bottom: 4px; }
+.vcard-price { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--green2); line-height: 1; }
+.vcard-cur { font-size: 0.75rem; color: var(--muted); margin-top: 3px; }
+.vcard-badge {
+  position: absolute; top: -10px; right: 12px;
+  background: var(--gold); color: var(--green2);
+  font-size: 0.65rem; font-weight: 700; padding: 2px 8px;
+  border-radius: 10px; letter-spacing: 0.05em; text-transform: uppercase;
+}
+.vcard.selected .vcard-type { color: var(--green); }
+.vcard .check-mark {
+  display: none; position: absolute; top: 8px; left: 10px;
+  color: var(--green); font-size: 16px; font-weight: 700;
+}
+.vcard.selected .check-mark { display: block; }
+
+/* FEE SUMMARY */
+.fee-summary {
+  background: #0d0d0d; color: var(--white);
+  border-radius: 12px; padding: 22px 24px; margin-bottom: 22px;
+}
+.fee-summary h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+  color: var(--gold); margin-bottom: 14px;
+}
+.fee-row { display: flex; justify-content: space-between; font-size: 0.87rem; padding: 7px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.fee-row:last-child { border-bottom: none; }
+.fee-row.total { font-weight: 700; font-size: 1rem; color: var(--gold); margin-top: 6px; }
+.fee-row span:first-child { color: rgba(255,255,255,0.7); }
+
+/* PAYMENT METHODS */
+.pay-methods { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+.pmethod {
+  flex: 1; min-width: 130px; border: 2px solid var(--border); border-radius: 11px;
+  padding: 16px 12px; cursor: pointer; transition: all 0.16s;
+  background: var(--white); text-align: center; position: relative;
+}
+.pmethod:hover { border-color: var(--green); }
+.pmethod.active { border-color: var(--green); background: var(--green-light); }
+.pmethod .pm-icon { font-size: 26px; margin-bottom: 6px; display: block; }
+.pmethod .pm-label { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+.pmethod .pm-sub { font-size: 0.68rem; color: var(--muted); margin-top: 2px; }
+.pmethod.active .pm-label { color: var(--green2); }
+.pmethod .pm-check { display: none; position: absolute; top: 7px; right: 9px; color: var(--green); font-weight: 700; font-size: 14px; }
+.pmethod.active .pm-check { display: block; }
+
+/* CARD PAYMENT FORM */
+.pay-form { display: none; animation: rise 0.25s ease; }
+.pay-form.show { display: block; }
+
+.card-input-wrap {
+  background: linear-gradient(135deg, var(--green2) 0%, #1a1a1a 100%);
+  border-radius: 14px; padding: 26px 24px; margin-bottom: 20px;
+  color: var(--white); position: relative; overflow: hidden;
+}
+.card-input-wrap::before {
+  content: ''; position: absolute;
+  width: 200px; height: 200px; border-radius: 50%;
+  background: rgba(255,255,255,0.04); top: -60px; right: -60px;
+}
+.card-input-wrap::after {
+  content: ''; position: absolute;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(252,209,22,0.08); bottom: -40px; left: -30px;
+}
+.card-logo { display: flex; justify-content: space-between; align-items: center; margin-bottom: 22px; }
+.card-logo span { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold); }
+.card-chip { font-size: 24px; }
+.card-number-display {
+  font-family: 'Courier New', monospace; font-size: 1.3rem; letter-spacing: 0.2em;
+  color: rgba(255,255,255,0.9); margin-bottom: 18px;
+}
+.card-meta { display: flex; justify-content: space-between; font-size: 0.7rem; color: rgba(255,255,255,0.55); }
+.card-meta strong { display: block; font-size: 0.82rem; color: var(--white); margin-top: 2px; font-weight: 500; }
+
+/* MOMO FORM */
+.momo-wrap { display: none; animation: rise 0.25s ease; }
+.momo-wrap.show { display: block; }
+.momo-networks { display: flex; gap: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+.momo-btn {
+  flex: 1; min-width: 100px; padding: 12px 8px; border-radius: 9px; border: 2px solid var(--border);
+  cursor: pointer; transition: all 0.15s; text-align: center; background: var(--white);
+  font-family: 'Outfit', sans-serif; font-size: 0.82rem; font-weight: 600;
+}
+.momo-btn.active { border-color: var(--green); background: var(--green-light); color: var(--green2); }
+.momo-btn .mn-logo { font-size: 20px; display: block; margin-bottom: 3px; }
+.mtn { color: #f7c300; }
+.vodafone { color: #e60026; }
+.airteltigo { color: #ef3821; }
+
+/* BANK TRANSFER */
+.bank-wrap { display: none; animation: rise 0.25s ease; }
+.bank-wrap.show { display: block; }
+.bank-details { background: #f4f9f6; border: 1px solid #d4c49a; border-radius: 10px; padding: 18px 20px; }
+.bank-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #e8dfc8; font-size: 0.86rem; }
+.bank-row:last-child { border-bottom: none; }
+.bank-row .bk { color: var(--muted); font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+.bank-row .bv { color: var(--green2); font-weight: 600; }
+.copy-btn { font-size: 0.7rem; background: var(--green); color: var(--white); border: none; border-radius: 5px; padding: 3px 8px; cursor: pointer; font-family: 'Outfit', sans-serif; }
+
+/* REVIEW */
+.rev-table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+.rev-table tr:not(:last-child) td { border-bottom: 1px solid var(--border); }
+.rev-table td { padding: 9px 6px; vertical-align: top; }
+.rev-table td:first-child { font-weight: 600; color: var(--muted); width: 42%; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.03em; }
+.rev-table td:last-child { color: var(--text); font-weight: 500; }
+.edit-link { font-size: 0.74rem; color: var(--green); text-decoration: none; font-weight: 600; float: right; }
+.edit-link:hover { text-decoration: underline; }
+
+/* SUCCESS */
+.succ {
+  text-align: center; padding: 44px 28px;
+}
+.succ-ring {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green) 40%, #b8962e);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 40px; margin: 0 auto 22px;
+  box-shadow: 0 8px 28px rgba(201,168,76,0.3), 0 0 0 8px rgba(201,168,76,0.15);
+  animation: pop 0.5s cubic-bezier(0.175,0.885,0.32,1.275) both;
+}
+@keyframes pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.succ h2 { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--green2); margin-bottom: 8px; }
+.ref-plate {
+  background: linear-gradient(135deg, var(--green2), #005030);
+  border-radius: 12px; padding: 18px 24px; margin: 22px auto;
+  max-width: 340px; color: var(--white);
+}
+.ref-plate .ref-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 4px; }
+.ref-plate .ref-num { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; letter-spacing: 0.12em; color: var(--white); }
+.ref-plate .ref-sub { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 4px; }
+.sucklist { text-align: left; max-width: 400px; margin: 0 auto 28px; }
+.sucklist li {
+  list-style: none; padding: 9px 0; border-bottom: 1px solid var(--border);
+  font-size: 0.86rem; display: flex; align-items: center; gap: 10px;
+}
+.sucklist li:last-child { border-bottom: none; }
+
+/* BTNS */
+.btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 28px; gap: 12px; flex-wrap: wrap; }
+.btn {
+  padding: 12px 26px; border-radius: 9px;
+  font-family: 'Outfit', sans-serif; font-size: 0.88rem; font-weight: 600;
+  cursor: pointer; border: none; transition: all 0.18s;
+  display: flex; align-items: center; gap: 7px; letter-spacing: 0.01em;
+}
+.btn-primary { background: var(--green); color: var(--white); }
+.btn-primary:hover { background: var(--green2); transform: translateY(-1px); box-shadow: 0 5px 16px rgba(0,0,0,0.2); }
+.btn-secondary { background: transparent; color: var(--green); border: 1.5px solid var(--green); }
+.btn-secondary:hover { background: var(--green-light); }
+.btn-pay {
+  background: linear-gradient(135deg, var(--gold-dark), var(--gold));
+  color: var(--green2); font-weight: 700; font-size: 0.95rem;
+  padding: 14px 32px; box-shadow: 0 4px 16px rgba(201,168,0,0.3);
+}
+.btn-pay:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,0,0.4); }
+
+/* STEP TOGGLE */
+.step-content { display: none; }
+.step-content.active { display: block; }
+
+/* RESPONSIVE */
+@media (max-width: 580px) {
+  .fgrid { grid-template-columns: 1fr; }
+  .fgrid .full { grid-column: 1; }
+  .card { padding: 18px 16px; }
+  main { margin-top: 18px; }
+  .btn-row { flex-direction: column-reverse; }
+  .btn { width: 100%; justify-content: center; }
+  .visa-options { grid-template-columns: 1fr 1fr; }
+  .pay-methods { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <div class="logo">
+      <div class="logo-crest" style="background:linear-gradient(135deg,#C9A84C,#a07830);color:#0d0d0d;font-family:Cormorant Garamond,serif;font-size:13px;font-weight:700;letter-spacing:-0.5px;">V101</div>
+      <div class="logo-text">
+        <h1>Visa 101</h1>
+        <span>Your Trusted Visa Consultancy</span>
+      </div>
+    </div>
+    <div class="header-badges">
+      <div class="badge-secure">🔒 SSL Secured</div>
+      <span style="display:none;color:rgba(255,255,255,0.45);">Help</span>
+    </div>
+  </div>
+  <div class="kente-stripe"></div>
+  <div class="step-nav-wrap">
+    <div class="steps-nav" id="stepsNav">
+      <div class="step-tab active" data-step="1"><div class="snum">1</div>Visa Type</div>
+      <div class="step-tab" data-step="2"><div class="snum">2</div>Personal</div>
+      <div class="step-tab" data-step="3"><div class="snum">3</div>Passport</div>
+      <div class="step-tab" data-step="4"><div class="snum">4</div>Travel</div>
+      <div class="step-tab" data-step="5"><div class="snum">5</div>Background</div>
+      <div class="step-tab" data-step="6"><div class="snum">6</div>Documents</div>
+      <div class="step-tab" data-step="7"><div class="snum">7</div>Fees &amp; Pay</div>
+      <div class="step-tab" data-step="8"><div class="snum">8</div>Review</div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ══════════════ STEP 1: VISA TYPE ══════════════ -->
+<div class="step-content active" id="step1">
+
+  <!-- WELCOME BANNER -->
+  <div style="width:100%;height:240px;border-radius:16px;overflow:hidden;margin-bottom:24px;position:relative;box-shadow:0 8px 32px rgba(0,0,0,0.25);">
+    <!-- Real Airbus photo - sunset/golden hour tones match black & gold theme -->
+    <img
+      src="https://images.unsplash.com/photo-1570710891163-6d3b5c47248b?auto=format&fit=crop&w=1400&q=85"
+      alt="Airbus plane flying at golden sunset"
+      style="width:100%;height:100%;object-fit:cover;object-position:center 55%;display:block;"
+    />
+    <!-- Dark gradient left to right for text readability -->
+    <div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,0.82) 0%,rgba(0,0,0,0.55) 45%,rgba(0,0,0,0.15) 75%,transparent 100%);"></div>
+    <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:28px 32px;">
+
+      <!-- Left side text -->
+      <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:#C9A84C;margin-bottom:8px;">Start Your Application</div>
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:#ffffff;line-height:1.2;margin-bottom:10px;">Your Journey<br/>Starts Here</div>
+      <div style="font-size:0.82rem;color:rgba(255,255,255,0.75);max-width:320px;line-height:1.6;">Visa application process made simple for all travelers. Professional, fast and reliable.</div>
+      <div style="width:48px;height:3px;background:#C9A84C;border-radius:2px;margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <div class="sec-head">
+    <h2>Select Visa Type</h2>
+    <p>Choose your destination and purpose of travel to get started.</p>
+  </div>
+  <div class="infobox">
+    <span>ℹ️</span>
+    <div>Ghanaian passport holders must apply in advance for most countries. Select the correct category — applying for the wrong visa type may result in an automatic refusal.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">🛂</span> Destination &amp; Purpose</div>
+    <div class="fgrid">
+      <div class="fg full">
+        <label>Destination Country <span class="req">*</span></label>
+        <select id="destCountry" onchange="updateFees()">
+          <option value="">— Select destination —</option>
+          <option value="CA">Canada</option>
+          <option value="US">United States of America</option>
+          <option value="UK">United Kingdom</option>
+          <option value="AU">Australia</option>
+          <option value="DE">Germany (Schengen)</option>
+          <option value="FR">France (Schengen)</option>
+          <option value="NL">Netherlands (Schengen)</option>
+          <option value="NG">Nigeria</option>
+          <option value="ZA">South Africa</option>
+          <option value="AE">United Arab Emirates</option>
+          <option value="CN">China</option>
+          <option value="JP">Japan</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label>Purpose of Visit <span class="req">*</span></label>
+        <div class="rpills" id="visaPurpose">
+          <label><input type="radio" name="vtype" value="tourism" onchange="updateFees()"/> 🏖️ Tourism</label>
+          <label><input type="radio" name="vtype" value="business" onchange="updateFees()"/> 💼 Business</label>
+          <label><input type="radio" name="vtype" value="student" onchange="updateFees()"/> 🎓 Study</label>
+          <label><input type="radio" name="vtype" value="work" onchange="updateFees()"/> 🔧 Work</label>
+          <label><input type="radio" name="vtype" value="family" onchange="updateFees()"/> 👨‍👩‍👧 Family</label>
+          <label><input type="radio" name="vtype" value="transit" onchange="updateFees()"/> 🔄 Transit</label>
+          <label><input type="radio" name="vtype" value="medical" onchange="updateFees()"/> 🏥 Medical</label>
+        </div>
+      </div>
+      <div class="fg">
+        <label>Application Centre Location <span class="req">*</span></label>
+        <select>
+          <option value="">— Select centre —</option>
+          <option>Accra (VFS Global, Airport City)</option>
+          <option>Accra (BLS International, Labone)</option>
+          <option>Kumasi (VFS Global, Adum)</option>
+          <option>Takoradi (VFS Global)</option>
+          <option>Tamale (Regional Office)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Preferred Appointment Date</label>
+        <input type="date" id="apptDate" min=""/>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <span style="font-size:0.78rem;color:var(--muted);">Fields marked <span style="color:var(--red);font-weight:700;">*</span> are required</span>
+    <button class="btn btn-primary" onclick="goTo(2)">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 2: PERSONAL INFO ══════════════ -->
+<div class="step-content" id="step2">
+  <div class="sec-head">
+    <h2>Personal Information</h2>
+    <p>Enter details exactly as they appear on your Ghanaian passport.</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">👤</span> Full Legal Name</div>
+    <div class="fgrid">
+      <div class="fg">
+        <label>Surname (Family Name) <span class="req">*</span></label>
+        <input type="text" placeholder="e.g. MENSAH" />
+        <span class="hint">Exactly as printed on passport</span>
+      </div>
+      <div class="fg">
+        <label>First &amp; Middle Names <span class="req">*</span></label>
+        <input type="text" placeholder="e.g. KOFI ASANTE" />
+      </div>
+      <div class="fg">
+        <label>Former / Maiden Name</label>
+        <input type="text" placeholder="If applicable" />
+      </div>
+      <div class="fg">
+        <label>Sex <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Date of Birth <span class="req">*</span></label>
+        <input type="date"/>
+      </div>
+      <div class="fg">
+        <label>Place of Birth <span class="req">*</span></label>
+        <input type="text" placeholder="e.g. Kumasi, Ghana"/>
+      </div>
+      <div class="fg">
+        <label>Region of Origin <span class="req">*</span></label>
+        <select>
+          <option value="">— Select region —</option>
+          <option>Greater Accra</option><option>Ashanti</option>
+          <option>Western</option><option>Central</option>
+          <option>Eastern</option><option>Volta</option>
+          <option>Northern</option><option>Upper East</option>
+          <option>Upper West</option><option>Brong-Ahafo</option>
+          <option>Oti</option><option>Ahafo</option>
+          <option>Bono East</option><option>North East</option>
+          <option>Savannah</option><option>Western North</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Marital Status <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Single</option><option>Married</option>
+          <option>Divorced</option><option>Widowed</option>
+          <option>Separated</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Religion</label>
+        <select>
+          <option value="">— Optional —</option>
+          <option>Christianity</option><option>Islam</option>
+          <option>Traditional / Indigenous</option><option>Other</option>
+          <option>Prefer not to say</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>National ID (Ghana Card) <span class="req">*</span></label>
+        <input type="text" placeholder="GHA-XXXXXXXXX-X" style="font-family:monospace;letter-spacing:0.06em;"/>
+        <span class="hint">Ghana National Identification Authority card</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">📞</span> Contact Details</div>
+    <div class="fgrid">
+      <div class="fg full">
+        <label>Residential Address <span class="req">*</span></label>
+        <input type="text" placeholder="House No., Street, Area"/>
+      </div>
+      <div class="fg">
+        <label>City / Town <span class="req">*</span></label>
+        <input type="text" placeholder="e.g. Accra"/>
+      </div>
+      <div class="fg">
+        <label>Region <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Greater Accra</option><option>Ashanti</option>
+          <option>Western</option><option>Central</option>
+          <option>Eastern</option><option>Other</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Digital Address (Ghana Post GPS)</label>
+        <input type="text" placeholder="e.g. GA-144-1234"/>
+      </div>
+      <div class="fg">
+        <label>Mobile Number <span class="req">*</span></label>
+        <input type="tel" placeholder="+233 XX XXX XXXX"/>
+        <span class="hint">Include country code +233</span>
+      </div>
+      <div class="fg">
+        <label>Email Address <span class="req">*</span></label>
+        <input type="email" placeholder="your@email.com"/>
+      </div>
+      <div class="fg">
+        <label>Confirm Email <span class="req">*</span></label>
+        <input type="email" placeholder="Repeat email"/>
+      </div>
+      <div class="fg">
+        <label>Alternate Phone</label>
+        <input type="tel" placeholder="+233 XX XXX XXXX"/>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(1)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(3)">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 3: PASSPORT ══════════════ -->
+<div class="step-content" id="step3">
+  <div class="sec-head">
+    <h2>Passport Details</h2>
+    <p>Provide your current Ghanaian passport information.</p>
+  </div>
+  <div class="infobox warn">
+    <span>⚠️</span>
+    <div>Your passport must be valid for at least <strong>6 months</strong> beyond your intended return date and have at least <strong>2 blank pages</strong> for visa stamps.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">📘</span> Ghanaian Passport</div>
+    <div class="fgrid">
+      <div class="fg">
+        <label>Passport Number <span class="req">*</span></label>
+        <input type="text" placeholder="e.g. G1234567" style="font-family:monospace;letter-spacing:0.1em;text-transform:uppercase;"/>
+        <span class="hint">Ghanaian passport: starts with G or A</span>
+      </div>
+      <div class="fg">
+        <label>Passport Type <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Regular (Maroon)</option>
+          <option>Official (Blue)</option>
+          <option>Diplomatic (Black)</option>
+          <option>Emergency / Temporary</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Place of Issue <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Accra Passport Office</option>
+          <option>Kumasi Passport Office</option>
+          <option>Takoradi Passport Office</option>
+          <option>Tamale Passport Office</option>
+          <option>Cape Coast Passport Office</option>
+          <option>Ho Passport Office</option>
+          <option>Abroad (Ghana Embassy)</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Issuing Authority</label>
+        <input type="text" value="Ghana Immigration Service" readonly style="color:var(--muted);background:#f0f4f0;"/>
+      </div>
+      <div class="fg">
+        <label>Date of Issue <span class="req">*</span></label>
+        <input type="date"/>
+      </div>
+      <div class="fg">
+        <label>Date of Expiry <span class="req">*</span></label>
+        <input type="date"/>
+      </div>
+    </div>
+    <hr class="div"/>
+    <div class="fg" style="max-width:360px;">
+      <label>Do you hold any other nationality or passport?</label>
+      <div class="rpills">
+        <label><input type="radio" name="dual_nat" value="yes"/> Yes</label>
+        <label><input type="radio" name="dual_nat" value="no" checked/> No</label>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(2)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(4)">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 4: TRAVEL DETAILS ══════════════ -->
+<div class="step-content" id="step4">
+  <div class="sec-head">
+    <h2>Travel Details</h2>
+    <p>Provide your planned travel itinerary and accommodation.</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">✈️</span> Trip Information</div>
+    <div class="fgrid">
+      <div class="fg">
+        <label>Intended Arrival Date <span class="req">*</span></label>
+        <input type="date"/>
+      </div>
+      <div class="fg">
+        <label>Intended Departure Date <span class="req">*</span></label>
+        <input type="date"/>
+      </div>
+      <div class="fg">
+        <label>Duration of Stay</label>
+        <input type="text" placeholder="e.g. 14 days" readonly id="stayDuration"/>
+      </div>
+      <div class="fg">
+        <label>Number of Entries <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Single Entry</option>
+          <option>Double Entry</option>
+          <option>Multiple Entry</option>
+        </select>
+      </div>
+      <div class="fg full">
+        <label>Accommodation During Stay <span class="req">*</span></label>
+        <input type="text" placeholder="Hotel name and address, or host's full address"/>
+        <span class="hint">Must be verifiable — hotel booking or invitation letter required</span>
+      </div>
+      <div class="fg full">
+        <label>Brief Travel Itinerary</label>
+        <textarea rows="3" placeholder="Describe your planned activities and destinations..."></textarea>
+      </div>
+      <div class="fg">
+        <label>Source of Funds <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Personal Savings</option>
+          <option>Employer / Company</option>
+          <option>Family / Relative Abroad</option>
+          <option>Scholarship / Institution</option>
+          <option>Government Sponsorship</option>
+          <option>Business Revenue</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Available Funds (GHS equivalent)</label>
+        <input type="number" placeholder="e.g. 15000" min="0"/>
+        <span class="hint">Amount you have for the trip</span>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">🏠</span> Emergency Contact in Ghana</div>
+    <div class="fgrid">
+      <div class="fg">
+        <label>Full Name <span class="req">*</span></label>
+        <input type="text"/>
+      </div>
+      <div class="fg">
+        <label>Relationship <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Spouse / Partner</option><option>Parent</option>
+          <option>Sibling</option><option>Child</option>
+          <option>Friend</option><option>Employer</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Mobile Number <span class="req">*</span></label>
+        <input type="tel" placeholder="+233 XX XXX XXXX"/>
+      </div>
+      <div class="fg">
+        <label>Email Address</label>
+        <input type="email"/>
+      </div>
+      <div class="fg full">
+        <label>Address</label>
+        <input type="text" placeholder="Residential address in Ghana"/>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(3)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(5)">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 5: BACKGROUND ══════════════ -->
+<div class="step-content" id="step5">
+  <div class="sec-head">
+    <h2>Background Questions</h2>
+    <p>Answer all questions honestly. False answers constitute a criminal offence under Ghanaian law.</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">🔍</span> Security &amp; Immigration History</div>
+    <div class="bgq">
+      <div class="bgq-text">1. Have you ever been refused a visa, permit, or denied entry to any country?</div>
+      <div class="rpills">
+        <label><input type="radio" name="bq1" value="yes" onchange="toggleBgDetail('bd1','yes',this.value)"/> Yes</label>
+        <label><input type="radio" name="bq1" value="no" checked onchange="toggleBgDetail('bd1','yes',this.value)"/> No</label>
+      </div>
+      <div class="bgq-detail" id="bd1">
+        <div class="fg"><label>Please provide details</label><textarea rows="2" placeholder="Country, year, reason given..."></textarea></div>
+      </div>
+    </div>
+    <div class="bgq">
+      <div class="bgq-text">2. Have you ever been convicted of, arrested for, or charged with a criminal offence?</div>
+      <div class="rpills">
+        <label><input type="radio" name="bq2" value="yes" onchange="toggleBgDetail('bd2','yes',this.value)"/> Yes</label>
+        <label><input type="radio" name="bq2" value="no" checked onchange="toggleBgDetail('bd2','yes',this.value)"/> No</label>
+      </div>
+      <div class="bgq-detail" id="bd2">
+        <div class="fg"><label>Please provide details</label><textarea rows="2" placeholder="Nature of offence, country, year..."></textarea></div>
+      </div>
+    </div>
+    <div class="bgq">
+      <div class="bgq-text">3. Have you ever overstayed a visa or breached conditions of a visa in any country?</div>
+      <div class="rpills">
+        <label><input type="radio" name="bq3" value="yes" onchange="toggleBgDetail('bd3','yes',this.value)"/> Yes</label>
+        <label><input type="radio" name="bq3" value="no" checked onchange="toggleBgDetail('bd3','yes',this.value)"/> No</label>
+      </div>
+      <div class="bgq-detail" id="bd3">
+        <div class="fg"><label>Please provide details</label><textarea rows="2" placeholder="Country, duration, circumstances..."></textarea></div>
+      </div>
+    </div>
+    <div class="bgq">
+      <div class="bgq-text">4. Have you ever been deported or removed from any country?</div>
+      <div class="rpills">
+        <label><input type="radio" name="bq4" value="yes" onchange="toggleBgDetail('bd4','yes',this.value)"/> Yes</label>
+        <label><input type="radio" name="bq4" value="no" checked onchange="toggleBgDetail('bd4','yes',this.value)"/> No</label>
+      </div>
+      <div class="bgq-detail" id="bd4">
+        <div class="fg"><label>Please provide details</label><textarea rows="2" placeholder="Country, year, reason..."></textarea></div>
+      </div>
+    </div>
+    <div class="bgq">
+      <div class="bgq-text">5. Do you have any serious medical or communicable health condition?</div>
+      <div class="rpills">
+        <label><input type="radio" name="bq5" value="yes" onchange="toggleBgDetail('bd5','yes',this.value)"/> Yes</label>
+        <label><input type="radio" name="bq5" value="no" checked onchange="toggleBgDetail('bd5','yes',this.value)"/> No</label>
+      </div>
+      <div class="bgq-detail" id="bd5">
+        <div class="fg"><label>Please provide details</label><textarea rows="2" placeholder="Nature of condition, treatment..."></textarea></div>
+      </div>
+    </div>
+    <div class="bgq">
+      <div class="bgq-text">6. Are you or have you been affiliated with any military, paramilitary, or government security forces?</div>
+      <div class="rpills">
+        <label><input type="radio" name="bq6" value="yes" onchange="toggleBgDetail('bd6','yes',this.value)"/> Yes</label>
+        <label><input type="radio" name="bq6" value="no" checked onchange="toggleBgDetail('bd6','yes',this.value)"/> No</label>
+      </div>
+      <div class="bgq-detail" id="bd6">
+        <div class="fg"><label>Please provide details</label><textarea rows="2" placeholder="Branch, role, period of service..."></textarea></div>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">💼</span> Employment &amp; Education</div>
+    <div class="fgrid">
+      <div class="fg full">
+        <label>Occupation Status <span class="req">*</span></label>
+        <select>
+          <option value="">— Select —</option>
+          <option>Employed — Private Sector</option>
+          <option>Employed — Government / Civil Servant</option>
+          <option>Self-Employed / Business Owner</option>
+          <option>Student</option><option>Retired</option>
+          <option>Unemployed</option><option>Homemaker</option>
+          <option>Farmer</option><option>Trader</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>Employer / School Name</label>
+        <input type="text" placeholder="Name of employer or institution"/>
+      </div>
+      <div class="fg">
+        <label>Job Title / Course of Study</label>
+        <input type="text" placeholder="e.g. Software Engineer / BSc Computer Science"/>
+      </div>
+      <div class="fg">
+        <label>Employer Phone</label>
+        <input type="tel" placeholder="+233 XX XXX XXXX"/>
+      </div>
+      <div class="fg full">
+        <label>Employer / School Address</label>
+        <input type="text" placeholder="Full address"/>
+      </div>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(4)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(6)">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 6: DOCUMENTS ══════════════ -->
+<div class="step-content" id="step6">
+  <div class="sec-head">
+    <h2>Supporting Documents</h2>
+    <p>Upload clear, unobstructed scans or photos. PDF, JPG, PNG — max 5MB per file.</p>
+  </div>
+  <div class="infobox">
+    <span>📋</span>
+    <div>Incomplete document submissions are the leading cause of delays. Ensure all pages of each document are included.</div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">📄</span> Required Documents</div>
+    <div style="display:flex;flex-direction:column;gap:20px;">
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Passport Biodata Page <span style="color:var(--red)">*</span></label>
+        <div class="upzone" onclick="trigUp('f-pp')">
+          <input type="file" id="f-pp" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-pp')"/>
+          <div class="upi">🛂</div>
+          <p><strong>Click to upload</strong> or drag &amp; drop</p>
+          <p style="margin-top:3px;">PDF · JPG · PNG — Max 5MB</p>
+        </div>
+        <div class="ufiles" id="files-pp"></div>
+      </div>
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Passport-Sized Photograph <span style="color:var(--red)">*</span></label>
+        <div class="upzone" onclick="trigUp('f-ph')">
+          <input type="file" id="f-ph" accept=".jpg,.jpeg,.png" onchange="handleF(this,'files-ph')"/>
+          <div class="upi">🖼️</div>
+          <p><strong>Click to upload</strong> — White background · Taken within 6 months · 35×45mm</p>
+        </div>
+        <div class="ufiles" id="files-ph"></div>
+      </div>
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Ghana Card (National ID) <span style="color:var(--red)">*</span></label>
+        <div class="upzone" onclick="trigUp('f-id')">
+          <input type="file" id="f-id" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-id')"/>
+          <div class="upi">🪪</div>
+          <p><strong>Click to upload</strong> — Front and back</p>
+        </div>
+        <div class="ufiles" id="files-id"></div>
+      </div>
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Bank Statement (Last 3 Months) <span style="color:var(--red)">*</span></label>
+        <div class="upzone" onclick="trigUp('f-bk')">
+          <input type="file" id="f-bk" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-bk')"/>
+          <div class="upi">🏦</div>
+          <p><strong>Click to upload</strong> — Must be stamped and signed by your bank</p>
+        </div>
+        <div class="ufiles" id="files-bk"></div>
+      </div>
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Proof of Employment / Student ID</label>
+        <div class="upzone" onclick="trigUp('f-em')">
+          <input type="file" id="f-em" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-em')"/>
+          <div class="upi">💼</div>
+          <p><strong>Click to upload</strong> — Employment letter, payslip, or school enrollment letter</p>
+        </div>
+        <div class="ufiles" id="files-em"></div>
+      </div>
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Hotel / Accommodation Booking or Invitation Letter</label>
+        <div class="upzone" onclick="trigUp('f-ac')">
+          <input type="file" id="f-ac" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-ac')"/>
+          <div class="upi">🏨</div>
+          <p><strong>Click to upload</strong> — Confirmed booking confirmation or signed invitation</p>
+        </div>
+        <div class="ufiles" id="files-ac"></div>
+      </div>
+
+      <div>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Flight Itinerary / Ticket</label>
+        <div class="upzone" onclick="trigUp('f-fl')">
+          <input type="file" id="f-fl" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-fl')"/>
+          <div class="upi">✈️</div>
+          <p><strong>Click to upload</strong> — Return or onward ticket booking</p>
+        </div>
+        <div class="ufiles" id="files-fl"></div>
+      </div>
+
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(5)">← Back</button>
+    <button class="btn btn-primary" onclick="goTo(7)">Continue →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 7: FEES & PAYMENT ══════════════ -->
+<div class="step-content" id="step7">
+  <div class="sec-head">
+    <h2>Visa Fees &amp; Payment</h2>
+    <p>All fees are non-refundable. Select your preferred payment method below.</p>
+  </div>
+  <div class="infobox warn">
+    <span>⚠️</span>
+    <div>Visa application fees are <strong>non-refundable</strong> regardless of the outcome. Ensure all your documents are complete before proceeding to payment.</div>
+  </div>
+
+  <!-- Fee Tier Selection -->
+  <div class="card">
+    <div class="card-title"><span class="ctag">💳</span> Select Processing Option</div>
+    <div class="visa-options" id="feeOptions">
+      <div class="vcard" onclick="selectFee(this,'standard',850,15)" data-price="850">
+        <input type="radio" name="fee_tier" value="standard"/>
+        <span class="check-mark">✓</span>
+        <div class="vcard-type">Standard</div>
+        <div class="vcard-price" id="price-standard">GHS 850</div>
+        <div class="vcard-cur">15 working days</div>
+      </div>
+      <div class="vcard" onclick="selectFee(this,'express',1450,7)" data-price="1450">
+        <input type="radio" name="fee_tier" value="express"/>
+        <span class="check-mark">✓</span>
+        <div class="vcard-badge">Popular</div>
+        <div class="vcard-type">Express</div>
+        <div class="vcard-price" id="price-express">GHS 1,450</div>
+        <div class="vcard-cur">7 working days</div>
+      </div>
+      <div class="vcard" onclick="selectFee(this,'priority',2400,3)" data-price="2400">
+        <input type="radio" name="fee_tier" value="priority"/>
+        <span class="check-mark">✓</span>
+        <div class="vcard-type">Priority</div>
+        <div class="vcard-price" id="price-priority">GHS 2,400</div>
+        <div class="vcard-cur">3 working days</div>
+      </div>
+    </div>
+
+    <!-- Fee Summary -->
+    <div class="fee-summary" id="feeSummary">
+      <h3>💰 Payment Summary</h3>
+      <div class="fee-row"><span>Visa Application Fee</span><span id="fs-visa">GHS 0.00</span></div>
+      <div class="fee-row"><span>Service &amp; Processing Charge</span><span id="fs-service">GHS 95.00</span></div>
+      <div class="fee-row"><span>Biometric Fee (if applicable)</span><span id="fs-bio">GHS 120.00</span></div>
+      <div class="fee-row"><span>VFS / BLS Admin Fee</span><span id="fs-vfs">GHS 55.00</span></div>
+      <div class="fee-row total"><span>TOTAL DUE</span><span id="fs-total">GHS 0.00</span></div>
+    </div>
+
+    <hr class="div"/>
+
+    <!-- Payment Methods -->
+    <div class="card-title" style="border-bottom:none;margin-bottom:14px;padding-bottom:0;font-size:1rem;">Select Payment Method</div>
+    <div class="pay-methods">
+      <div class="pmethod" onclick="selectPayMethod(this,'card')">
+        <span class="pm-check">✓</span>
+        <span class="pm-icon">💳</span>
+        <div class="pm-label">Debit / Credit Card</div>
+        <div class="pm-sub">Visa · Mastercard · Verve</div>
+      </div>
+      <div class="pmethod" onclick="selectPayMethod(this,'momo')">
+        <span class="pm-check">✓</span>
+        <span class="pm-icon">📱</span>
+        <div class="pm-label">Mobile Money</div>
+        <div class="pm-sub">MTN · Telecel · AirtelTigo</div>
+      </div>
+      <div class="pmethod" onclick="selectPayMethod(this,'bank')">
+        <span class="pm-check">✓</span>
+        <span class="pm-icon">🏦</span>
+        <div class="pm-label">Bank Transfer</div>
+        <div class="pm-sub">GCB · Ecobank · Stanbic</div>
+      </div>
+      <div class="pmethod" onclick="selectPayMethod(this,'ghipss')">
+        <span class="pm-check">✓</span>
+        <span class="pm-icon">⚡</span>
+        <div class="pm-label">GhIPSS Instant Pay</div>
+        <div class="pm-sub">Interbank transfer</div>
+      </div>
+    </div>
+
+    <!-- Card Payment Form -->
+    <div class="pay-form" id="pf-card">
+      <div class="card-input-wrap">
+        <div class="card-logo">
+          <span>SECURE CARD PAYMENT</span>
+          <div class="card-chip">💳</div>
+        </div>
+        <div class="card-number-display" id="cardDisplay">•••• •••• •••• ••••</div>
+        <div class="card-meta">
+          <div><div>Card Holder</div><strong id="cardHolderDisp">YOUR NAME</strong></div>
+          <div><div>Expires</div><strong id="cardExpDisp">MM/YY</strong></div>
+          <div><div>Network</div><strong id="cardNet">—</strong></div>
+        </div>
+      </div>
+      <div class="fgrid">
+        <div class="fg full">
+          <label>Card Number <span class="req">*</span></label>
+          <input type="text" maxlength="19" placeholder="0000 0000 0000 0000"
+            style="font-family:monospace;letter-spacing:0.1em;font-size:1rem;"
+            oninput="fmtCard(this)" onchange="detectCard(this)"/>
+        </div>
+        <div class="fg full">
+          <label>Cardholder Name <span class="req">*</span></label>
+          <input type="text" placeholder="Name as printed on card" oninput="document.getElementById('cardHolderDisp').textContent=this.value.toUpperCase()||'YOUR NAME'"/>
+        </div>
+        <div class="fg">
+          <label>Expiry Date <span class="req">*</span></label>
+          <input type="text" maxlength="5" placeholder="MM/YY" oninput="fmtExp(this)" onchange="document.getElementById('cardExpDisp').textContent=this.value||'MM/YY'"/>
+        </div>
+        <div class="fg">
+          <label>CVV / CVC <span class="req">*</span></label>
+          <input type="password" maxlength="4" placeholder="•••" style="letter-spacing:0.15em;"/>
+          <span class="hint">3 digits on back (4 for Amex)</span>
+        </div>
+      </div>
+      <div class="infobox" style="margin-top:14px;margin-bottom:0;">
+        <span>🔒</span>
+        <div>Your card details are encrypted using 256-bit SSL. We do not store card numbers. Powered by Hubtel / Paystack.</div>
+      </div>
+    </div>
+
+    <!-- MoMo Form -->
+    <div class="momo-wrap" id="pf-momo">
+      <div class="fg" style="margin-bottom:14px;">
+        <label>Select Network <span class="req">*</span></label>
+        <div class="momo-networks">
+          <button type="button" class="momo-btn" onclick="selMomo(this,'MTN')"><span class="mn-logo mtn">●</span>MTN MoMo</button>
+          <button type="button" class="momo-btn" onclick="selMomo(this,'Telecel')"><span class="mn-logo vodafone">●</span>Telecel Cash</button>
+          <button type="button" class="momo-btn" onclick="selMomo(this,'AirtelTigo')"><span class="mn-logo airteltigo">●</span>AirtelTigo</button>
+        </div>
+      </div>
+      <div class="fgrid">
+        <div class="fg">
+          <label>Mobile Money Number <span class="req">*</span></label>
+          <input type="tel" placeholder="0XX XXX XXXX" maxlength="10"/>
+          <span class="hint">Must be registered to your name</span>
+        </div>
+        <div class="fg">
+          <label>Account Name</label>
+          <input type="text" placeholder="Name on MoMo account"/>
+        </div>
+      </div>
+      <div class="infobox" style="margin-top:14px;margin-bottom:0;">
+        <span>📲</span>
+        <div>After clicking Pay, you will receive a prompt on your phone to approve the payment. Ensure your phone is on and has sufficient MoMo balance.</div>
+      </div>
+    </div>
+
+    <!-- Bank Transfer -->
+    <div class="bank-wrap" id="pf-bank">
+      <div class="fg" style="margin-bottom:14px;">
+        <label>Select Bank</label>
+        <select>
+          <option>GCB Bank</option>
+          <option>Ecobank Ghana</option>
+          <option>Stanbic Bank</option>
+          <option>Absa Bank Ghana</option>
+          <option>Fidelity Bank</option>
+          <option>Standard Chartered Ghana</option>
+        </select>
+      </div>
+      <div class="bank-details">
+        <div class="bank-row"><span class="bk">Account Name</span><span class="bv">Ghana Visa Processing Centre</span><button class="copy-btn" onclick="copyText('Ghana Visa Processing Centre')">Copy</button></div>
+        <div class="bank-row"><span class="bk">Account Number</span><span class="bv" id="bankAccNum">1234567890</span><button class="copy-btn" onclick="copyText('1234567890')">Copy</button></div>
+        <div class="bank-row"><span class="bk">Bank</span><span class="bv">GCB Bank — Accra Main Branch</span></div>
+        <div class="bank-row"><span class="bk">Sort Code</span><span class="bv">040100</span></div>
+        <div class="bank-row"><span class="bk">Reference</span><span class="bv" id="bankRef">VZA-2026-GH-PENDING</span><button class="copy-btn" onclick="copyText('VZA-2026-GH-PENDING')">Copy</button></div>
+        <div class="bank-row"><span class="bk">Amount</span><span class="bv" id="bankAmt" style="color:var(--green);font-size:1.1rem;">GHS 0.00</span></div>
+      </div>
+      <div class="infobox warn" style="margin-top:14px;margin-bottom:0;">
+        <span>⚠️</span>
+        <div>Use your reference number as payment description. Your application will only be processed after payment is confirmed (1–2 business days).</div>
+      </div>
+    </div>
+
+    <!-- GhIPSS -->
+    <div class="pay-form" id="pf-ghipss" style="display:none;">
+      <div class="fgrid">
+        <div class="fg full">
+          <label>GhIPSS Interbank Account Number <span class="req">*</span></label>
+          <input type="text" placeholder="Your bank account number"/>
+        </div>
+        <div class="fg">
+          <label>Bank Name <span class="req">*</span></label>
+          <select>
+            <option>GCB Bank</option><option>Ecobank</option>
+            <option>Stanbic</option><option>Absa</option><option>Fidelity</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Branch</label>
+          <input type="text" placeholder="e.g. Accra Mall"/>
+        </div>
+      </div>
+      <div class="infobox" style="margin-top:14px;margin-bottom:0;">
+        <span>⚡</span>
+        <div>GhIPSS Instant Pay transfers are processed in real-time between all participating Ghanaian banks. Confirm your account balance before proceeding.</div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(6)">← Back</button>
+    <button class="btn btn-pay" onclick="goTo(8)">Proceed to Review →</button>
+  </div>
+</div>
+
+<!-- ══════════════ STEP 8: REVIEW ══════════════ -->
+<div class="step-content" id="step8">
+  <div class="sec-head">
+    <h2>Review &amp; Submit</h2>
+    <p>Carefully verify all details. You cannot edit after submission.</p>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">📋</span> Application Summary <a href="#" class="edit-link" onclick="goTo(1);return false;">Edit</a></div>
+    <table class="rev-table">
+      <tr><td>Destination</td><td>Canada · Tourist Visa</td></tr>
+      <tr><td>Applicant Name</td><td>KOFI ASANTE MENSAH</td></tr>
+      <tr><td>Date of Birth</td><td>12 August 1988</td></tr>
+      <tr><td>Region of Origin</td><td>Ashanti</td></tr>
+      <tr><td>Ghana Card No.</td><td>GHA-123456789-0</td></tr>
+      <tr><td>Passport No.</td><td>G1234567 · Expires Nov 2029</td></tr>
+      <tr><td>Travel Dates</td><td>20 July – 10 August 2026</td></tr>
+      <tr><td>Accommodation</td><td>Marriott Downtown, Toronto</td></tr>
+      <tr><td>Employment</td><td>Software Engineer — Ashesi University</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">💰</span> Payment Summary</div>
+    <table class="rev-table">
+      <tr><td>Processing Option</td><td id="rev-tier">—</td></tr>
+      <tr><td>Total Fee Paid</td><td id="rev-total" style="color:var(--green);font-weight:700;font-size:1rem;">GHS 0.00</td></tr>
+      <tr><td>Payment Method</td><td id="rev-method">—</td></tr>
+      <tr><td>Payment Status</td><td><span style="color:var(--green);font-weight:700;">✓ Confirmed</span></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ctag">✅</span> Declaration</div>
+    <div style="font-size:0.84rem;color:var(--muted);line-height:1.75;margin-bottom:20px;">
+      I, the undersigned, declare that all information given in this application is true, complete, and accurate. I understand that submitting false or misleading information is a criminal offence under the laws of Ghana and the destination country. I consent to my personal data being processed in accordance with applicable data protection laws for the purpose of this visa application.
+    </div>
+    <div style="display:flex;flex-direction:column;gap:11px;">
+      <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+        <input type="checkbox" id="d1" style="margin-top:2px;accent-color:var(--green);width:15px;height:15px;flex-shrink:0;"/>
+        <span style="font-size:0.85rem;">I confirm all information is accurate and take full responsibility for any errors.</span>
+      </label>
+      <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+        <input type="checkbox" id="d2" style="margin-top:2px;accent-color:var(--green);width:15px;height:15px;flex-shrink:0;"/>
+        <span style="font-size:0.85rem;">I agree to the <a href="#" style="color:var(--green);font-weight:600;">Terms &amp; Conditions</a> and <a href="#" style="color:var(--green);font-weight:600;">Privacy Policy</a>.</span>
+      </label>
+      <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
+        <input type="checkbox" id="d3" style="margin-top:2px;accent-color:var(--green);width:15px;height:15px;flex-shrink:0;"/>
+        <span style="font-size:0.85rem;">I understand that the visa fee is non-refundable regardless of application outcome.</span>
+      </label>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-secondary" onclick="goTo(7)">← Back</button>
+    <button class="btn btn-primary" onclick="submitApp()" style="background:var(--green);font-size:0.95rem;padding:13px 30px;">Submit Application 🚀</button>
+  </div>
+</div>
+
+<!-- ══════════════ SUCCESS ══════════════ -->
+<div class="step-content" id="stepDone">
+  <div class="card">
+    <div class="succ">
+      <div class="succ-ring">✓</div>
+      <h2>Application Submitted!</h2>
+      <p style="color:var(--muted);font-size:0.9rem;max-width:420px;margin:0 auto;">Your visa application has been received and payment confirmed. Keep your reference number safe.</p>
+      <div class="ref-plate">
+        <div class="ref-label">Application Reference Number</div>
+        <div class="ref-num" id="refNum">VZA-2026-GH-48721</div>
+        <div class="ref-sub">Issued: <span id="refDate"></span> · Canada Tourist Visa</div>
+      </div>
+      <ul class="sucklist">
+        <li><span>📧</span> Confirmation email sent to your address</li>
+        <li><span>💳</span> Payment receipt sent via SMS &amp; email</li>
+        <li><span>⏱️</span> Processing: <span id="procTime">15 working days</span></li>
+        <li><span>📍</span> Biometric appointment details will be emailed separately</li>
+        <li><span>🔔</span> You'll be notified of any missing documents</li>
+        <li><span>📲</span> Track status at visaportgh.gov.gh/track</li>
+      </ul>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Print Confirmation</button>
+        <button class="btn btn-secondary" onclick="resetAll()">Start New Application</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<script>
+// ── STEP NAV ──
+let cur = 1;
+function goTo(s) {
+  document.getElementById(cur <= 8 ? 'step'+cur : 'stepDone').classList.remove('active');
+  document.querySelectorAll('.step-tab').forEach((t,i) => {
+    t.classList.remove('active','done');
+    if(i+1 < s) t.classList.add('done');
+  });
+  const tab = document.querySelector(`.step-tab[data-step="${s}"]`);
+  if(tab) tab.classList.add('active');
+  cur = s;
+  document.getElementById('step'+s).classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// ── FEE CALCULATION ──
+const feeMap = {
+  CA:{tourism:850,business:1100,student:650,work:1250,family:850,transit:400,medical:850},
+  US:{tourism:1300,business:1500,student:800,work:1600,family:1300,transit:500,medical:1300},
+  UK:{tourism:1150,business:1350,student:900,work:1450,family:1150,transit:450,medical:1150},
+  AU:{tourism:1050,business:1250,student:750,work:1400,family:1050,transit:400,medical:1050},
+  DE:{tourism:700,business:850,student:600,work:950,family:700,transit:300,medical:700},
+  FR:{tourism:700,business:850,student:600,work:950,family:700,transit:300,medical:700},
+  NL:{tourism:700,business:850,student:600,work:950,family:700,transit:300,medical:700},
+  NG:{tourism:300,business:400,student:250,work:450,family:300,transit:150,medical:300},
+  ZA:{tourism:500,business:650,student:400,work:700,family:500,transit:200,medical:500},
+  AE:{tourism:650,business:800,student:500,work:900,family:650,transit:300,medical:650},
+  CN:{tourism:750,business:900,student:600,work:1000,family:750,transit:350,medical:750},
+  JP:{tourism:600,business:750,student:500,work:850,family:600,transit:250,medical:600},
+};
+const tierMult = {standard:1, express:1.7, priority:2.82};
+const timerDays = {standard:15, express:7, priority:3};
+let selTier = null;
+
+function updateFees() {
+  const dest = document.getElementById('destCountry').value;
+  const vtEl = document.querySelector('input[name="vtype"]:checked');
+  const vt = vtEl ? vtEl.value : null;
+  if(!dest || !vt || !feeMap[dest]) return;
+  const base = feeMap[dest][vt] || 850;
+  // Update all vcard prices
+  ['standard','express','priority'].forEach(t => {
+    const el = document.getElementById('price-'+t);
+    if(el) el.textContent = 'GHS '+(base*tierMult[t]).toLocaleString('en-GH',{minimumFractionDigits:0,maximumFractionDigits:0});
+  });
+  document.querySelectorAll('.vcard').forEach(c => {
+    const tv = c.dataset.price;
+    // reset stored price
+    const tier = c.querySelector('input').value;
+    c.dataset.realPrice = Math.round(base*tierMult[tier]);
+  });
+  if(selTier) recalcSummary();
+}
+
+function selectFee(el, tier, basePrice, days) {
+  document.querySelectorAll('.vcard').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  el.querySelector('input').checked = true;
+  selTier = tier;
+  recalcSummary();
+  document.getElementById('procTime').textContent = days+' working days';
+  document.getElementById('rev-tier').textContent = tier.charAt(0).toUpperCase()+tier.slice(1)+' ('+days+' working days)';
+}
+
+function recalcSummary() {
+  const sel = document.querySelector('.vcard.selected');
+  if(!sel) return;
+  const visa = parseInt(sel.dataset.realPrice || sel.dataset.price);
+  const service = 95, bio = 120, vfs = 55;
+  const total = visa+service+bio+vfs;
+  document.getElementById('fs-visa').textContent = 'GHS '+visa.toLocaleString();
+  document.getElementById('fs-service').textContent = 'GHS '+service;
+  document.getElementById('fs-bio').textContent = 'GHS '+bio;
+  document.getElementById('fs-vfs').textContent = 'GHS '+vfs;
+  document.getElementById('fs-total').textContent = 'GHS '+total.toLocaleString();
+  document.getElementById('bankAmt').textContent = 'GHS '+total.toLocaleString();
+  document.getElementById('rev-total').textContent = 'GHS '+total.toLocaleString();
+}
+
+// ── PAYMENT METHOD ──
+let selMethod = null;
+function selectPayMethod(el, m) {
+  document.querySelectorAll('.pmethod').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  selMethod = m;
+  // Hide all forms
+  ['pf-card','pf-momo','pf-bank','pf-ghipss'].forEach(id=>{
+    const el2=document.getElementById(id);
+    if(el2){el2.classList.remove('show');if(el2.tagName!=='DIV'||!el2.classList.contains('momo-wrap'))el2.style.display='none';}
+  });
+  document.getElementById('pf-momo').classList.remove('show');
+  document.getElementById('pf-bank').classList.remove('show');
+  // Show selected
+  if(m==='card'){document.getElementById('pf-card').classList.add('show');document.getElementById('pf-card').style.display='block';}
+  if(m==='momo'){document.getElementById('pf-momo').classList.add('show');}
+  if(m==='bank'){document.getElementById('pf-bank').classList.add('show');}
+  if(m==='ghipss'){document.getElementById('pf-ghipss').style.display='block';}
+  const methodNames = {card:'Debit/Credit Card',momo:'Mobile Money (MoMo)',bank:'Bank Transfer',ghipss:'GhIPSS Instant Pay'};
+  document.getElementById('rev-method').textContent = methodNames[m]||'—';
+}
+
+// ── MOMO NETWORK ──
+function selMomo(btn, net) {
+  document.querySelectorAll('.momo-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── CARD FORMATTING ──
+function fmtCard(inp) {
+  let v = inp.value.replace(/\D/g,'').substring(0,16);
+  v = v.replace(/(.{4})/g,'$1 ').trim();
+  inp.value = v;
+  const disp = v || '•••• •••• •••• ••••';
+  document.getElementById('cardDisplay').textContent = disp.padEnd(19,'•').replace(/\d(?=.{5,})/g,'•') || '•••• •••• •••• ••••';
+  document.getElementById('cardDisplay').textContent = v || '•••• •••• •••• ••••';
+}
+function fmtExp(inp) {
+  let v = inp.value.replace(/\D/g,'');
+  if(v.length>2) v=v.substring(0,2)+'/'+v.substring(2,4);
+  inp.value=v;
+}
+function detectCard(inp) {
+  const v = inp.value.replace(/\s/g,'');
+  let net='—';
+  if(/^4/.test(v)) net='Visa';
+  else if(/^5[1-5]/.test(v)) net='Mastercard';
+  else if(/^6/.test(v)) net='Verve';
+  document.getElementById('cardNet').textContent=net;
+}
+
+// ── COPY ──
+function copyText(t) {
+  navigator.clipboard.writeText(t).then(()=>alert('Copied: '+t));
+}
+
+// ── BACKGROUND DETAILS TOGGLE ──
+function toggleBgDetail(id, triggerVal, val) {
+  const el = document.getElementById(id);
+  if(val===triggerVal) el.classList.add('show'); else el.classList.remove('show');
+}
+
+// ── DOCUMENT UPLOAD ──
+function trigUp(id){ document.getElementById(id).click(); }
+function handleF(input, containerId) {
+  const c = document.getElementById(containerId);
+  Array.from(input.files).forEach(f=>{
+    const tag = document.createElement('div');
+    tag.className='ftag';
+    tag.innerHTML=`<span>📎</span><span>${f.name}</span><button onclick="this.parentElement.remove()" title="Remove">✕</button>`;
+    c.appendChild(tag);
+  });
+  input.value='';
+}
+
+// ── SUBMIT ──
+async function submitApp() {
+  // Check all declarations are ticked
+  const d1 = document.getElementById('d1').checked;
+  const d2 = document.getElementById('d2').checked;
+  const d3 = document.getElementById('d3').checked;
+  if (!d1 || !d2 || !d3) {
+    alert('Please accept all declarations to submit your application.');
+    return;
+  }
+
+  // Show loading state on button
+  const btn = document.querySelector('[onclick="submitApp()"]');
+  if (btn) { btn.textContent = 'Submitting...'; btn.disabled = true; }
+
+  try {
+    // Call Supabase submit function from supabase-connect.js
+    const result = await submitToSupabase();
+
+    if (result.success) {
+      // Use the real reference number from Supabase
+      const ref = result.ref;
+      document.getElementById('refNum').textContent = ref;
+      const bankRefEl = document.getElementById('bankRef');
+      if (bankRefEl) bankRefEl.textContent = ref;
+      const now = new Date();
+      const refDateEl = document.getElementById('refDate');
+      if (refDateEl) refDateEl.textContent = now.toLocaleDateString('en-GH',{day:'numeric',month:'long',year:'numeric'});
+      // Show success screen
+      const step8El = document.getElementById('step8');
+      if (step8El) step8El.classList.remove('active');
+      document.querySelectorAll('.step-tab').forEach(t=>{t.classList.remove('active');t.classList.add('done');});
+      const stepDoneEl = document.getElementById('stepDone');
+      if (stepDoneEl) stepDoneEl.classList.add('active');
+      window.scrollTo({top:0,behavior:'smooth'});
+      console.log('✅ Application saved to Supabase:', ref);
+    } else {
+      // Supabase failed — show error
+      alert('Submission error: ' + result.error + '\n\nPlease check your internet connection and try again.');
+      if (btn) { btn.textContent = 'Submit Application 🚀'; btn.disabled = false; }
+      console.error('Supabase error:', result.error);
+    }
+  } catch (err) {
+    alert('Unexpected error: ' + err.message);
+    if (btn) { btn.textContent = 'Submit Application 🚀'; btn.disabled = false; }
+    console.error('Submit error:', err);
+  }
+}
+
+function resetAll() {
+  document.getElementById('stepDone').classList.remove('active');
+  document.querySelectorAll('.step-tab').forEach((t,i)=>{
+    t.classList.remove('active','done');
+    if(i===0) t.classList.add('active');
+  });
+  cur=1;
+  document.getElementById('step1').classList.add('active');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+// Init date min
+document.getElementById('apptDate').min = new Date().toISOString().split('T')[0];
+</script>
+
+<!-- Supabase JS library -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- Visa 101 Supabase connection -->
+<script src="supabase-connect.js"></script>
+</body>
+</html>
