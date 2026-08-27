@@ -75,6 +75,7 @@ async function submitToSupabase() {
             time: apptTimeStr,
           } : null,
         },
+        email:        document.querySelector('#aform-1 input[type="email"]')?.value || null,
         submitted_at: new Date().toISOString(),
       })
       .select()
