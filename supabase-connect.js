@@ -164,7 +164,8 @@ Visa 101 collects the personal, passport, travel and contact details you enter, 
 We use online service providers to store data and send messages, which may process it outside Ghana.
 We share it only as needed for your application or as required by law.
 We keep it for as long as needed to handle your application and meet legal duties.
-To see, correct or delete your data, email info@visaconsult101.com.};
+To see, correct or delete your data, email info@visaconsult101.com.`
+};
 
 document.addEventListener('click', e => {
   const link = e.target.closest('#step8 a');
