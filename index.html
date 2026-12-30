@@ -452,7 +452,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       <div class="step-tab" data-step="4"><div class="snum">4</div>Travel</div>
       <div class="step-tab" data-step="5"><div class="snum">5</div>Background</div>
       <div class="step-tab" data-step="6"><div class="snum">6</div>Documents</div>
-      <div class="step-tab" data-step="7"><div class="snum">7</div>Fees &amp; Pay</div>
+      <div class="step-tab" data-step="7"><div class="snum">7</div>Fees</div>
       <div class="step-tab" data-step="8"><div class="snum">8</div>Review</div>
     </div>
   </div>
@@ -991,7 +991,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       </div>
 
       <div>
-        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Bank Statement (Last 3 Months) <span style="color:var(--red)">*</span></label>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Bank Statement (Last 3 Months) (optional)</label>
         <div class="upzone" onclick="trigUp('f-bk')">
           <input type="file" id="f-bk" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-bk')"/>
           <div class="upi">🏦</div>
@@ -1001,7 +1001,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       </div>
 
       <div>
-        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Proof of Employment / Student ID</label>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Proof of Employment / Student ID (optional)</label>
         <div class="upzone" onclick="trigUp('f-em')">
           <input type="file" id="f-em" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-em')"/>
           <div class="upi">💼</div>
@@ -1011,7 +1011,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       </div>
 
       <div>
-        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Hotel / Accommodation Booking or Invitation Letter</label>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Hotel / Accommodation Booking or Invitation Letter (optional)</label>
         <div class="upzone" onclick="trigUp('f-ac')">
           <input type="file" id="f-ac" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-ac')"/>
           <div class="upi">🏨</div>
@@ -1021,7 +1021,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       </div>
 
       <div>
-        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Flight Itinerary / Ticket</label>
+        <label style="font-size:0.73rem;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;display:block;margin-bottom:7px;">Flight Itinerary / Ticket (optional)</label>
         <div class="upzone" onclick="trigUp('f-fl')">
           <input type="file" id="f-fl" accept=".pdf,.jpg,.jpeg,.png" onchange="handleF(this,'files-fl')"/>
           <div class="upi">✈️</div>
@@ -1038,8 +1038,16 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
   </div>
 </div>
 
-<!-- ══════════════ STEP 7: FEES & PAYMENT ══════════════ -->
+<!-- ══════════════ STEP 7: FEES  ══════════════ -->
 <div class="step-content" id="step7">
+  <div class="card">
+  <p><strong>No payment is required to submit this form.</strong> Our team will contact you about our service fees and how to pay. <br>Fees, once paid, are non-refundable regardless of the visa outcome.</p>
+</div>
+<div class="btn-row">
+  <button class="btn btn-secondary" onclick="goTo(6)">← Back</button>
+  <button class="btn btn-primary" onclick="goTo(8)">Proceed to Review →</button>
+</div>
+<div style="display:none">
   <div class="sec-head">
     <h2>Visa Fees &amp; Payment</h2>
     <p>All fees are non-refundable. Select your preferred payment method below.</p>
@@ -1244,13 +1252,14 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
     <button class="btn btn-secondary" onclick="goTo(6)">← Back</button>
     <button class="btn btn-pay" onclick="goTo(8)">Proceed to Review →</button>
   </div>
+  </div>
 </div>
 
 <!-- ══════════════ STEP 8: REVIEW ══════════════ -->
 <div class="step-content" id="step8">
   <div class="sec-head">
     <h2>Review &amp; Submit</h2>
-    <p>Carefully verify all details. You cannot edit after submission.</p>
+    <p>Check all details carefully. To change something after submitting, email info@visaconsult101.com with your reference number.</p>
   </div>
   <div class="card">
     <div class="card-title"><span class="ctag">📋</span> Application Summary <a href="#" class="edit-link" onclick="goTo(1);return false;">Edit</a></div>
@@ -1266,7 +1275,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       <tr><td>Employment</td><td>Software Engineer — Ashesi University</td></tr>
     </table>
   </div>
-  <div class="card">
+  <div class="card" style="display:none">
     <div class="card-title"><span class="ctag">💰</span> Payment Summary</div>
     <table class="rev-table">
       <tr><td>Processing Option</td><td id="rev-tier">—</td></tr>
@@ -1291,7 +1300,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       </label>
       <label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer;">
         <input type="checkbox" id="d3" style="margin-top:2px;accent-color:var(--green);width:15px;height:15px;flex-shrink:0;"/>
-        <span style="font-size:0.85rem;">I understand that the visa fee is non-refundable regardless of application outcome.</span>
+<span style="font-size:0.85rem;">I understand that submitting this form does not guarantee a visa will be granted.</span>
       </label>
     </div>
   </div>
@@ -1307,7 +1316,7 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
     <div class="succ">
       <div class="succ-ring">✓</div>
       <h2>Application Submitted!</h2>
-      <p style="color:var(--muted);font-size:0.9rem;max-width:420px;margin:0 auto;">Your visa application has been received and payment confirmed. Keep your reference number safe.</p>
+      <p style="color:var(--muted);font-size:0.9rem;max-width:420px;margin:0 auto;">Your visa application has been received. Keep your reference number safe.</p>
       <div class="ref-plate">
         <div class="ref-label">Application Reference Number</div>
         <div class="ref-num" id="refNum">VZA-2026-GH-48721</div>
@@ -1315,11 +1324,9 @@ hr.div { border: none; border-top: 1px solid var(--border); margin: 16px 0 20px;
       </div>
       <ul class="sucklist">
         <li><span>📧</span> Confirmation email sent to your address</li>
-        <li><span>💳</span> Payment receipt sent via SMS &amp; email</li>
         <li><span>⏱️</span> Processing: <span id="procTime">15 working days</span></li>
         <li><span>📍</span> Biometric appointment details will be emailed separately</li>
         <li><span>🔔</span> You'll be notified of any missing documents</li>
-        <li><span>📲</span> Track status at visaportgh.gov.gh/track</li>
       </ul>
       <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;">
         <button class="btn btn-primary" onclick="window.print()">🖨️ Print Confirmation</button>
