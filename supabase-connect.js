@@ -277,3 +277,20 @@ document.addEventListener('click', e => {
     .filter(i => i.compareDocumentPosition(e.target) & Node.DOCUMENT_POSITION_FOLLOWING).pop();
   if (box) delete pickedFiles[box.id];
 }, true);
+(() => {
+  const done = document.getElementById('stepDone');
+  if (!done) return;
+
+  new MutationObserver(() => setTimeout(() => {
+    const line = [...done.querySelectorAll('*')].reverse()
+      .find(el => el.textContent.includes('Issued:'));
+    const dest = document.getElementById('destCountry');
+    if (!line || !dest?.value) return;
+
+    const country = dest.selectedOptions[0].text.trim();
+    const type = document.querySelector('input[name="vtype"]:checked')?.value || 'tourism';
+    const date = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+
+    line.textContent = `Issued: ${date} · ${country} · ${type[0].toUpperCase() + type.slice(1)} visa`;
+  }, 100)).observe(done, { attributes: true });
+})();
